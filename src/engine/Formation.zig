@@ -19,7 +19,7 @@ pub const none: Formation = .{
 // Adapted from `mask()` in 2048EndgameTablebase's WASM core:
 // <https://github.com/game-difficulty/2048EndgameTablebase>
 const LANES: u64 = 0x0F0F0F0F0F0F0F0F;
-const MIN_RANK = 9;
+const MIN_RANK = 8;
 
 inline fn atLeast(board: Board, rank: u4) u64 {
   const GUARD: u64 = 0x8080808080808080;
@@ -59,8 +59,6 @@ const FORMATIONS = [_]u64{
   // 2x2 corner block plus one cell extending along the row or down the column
   0x00000000ff00fff0, 0x0fff00ff00000000, 0x0000000f00ff00ff, 0xff00ff00f0000000,
   0xfff0ff0000000000, 0x00ff00ff000f0000, 0x0000f000ff00ff00, 0x0000000000ff0fff,
-  // 2x2 corner block
-  0xff00ff0000000000, 0x00ff00ff00000000, 0x00000000ff00ff00, 0x0000000000ff00ff,
   // corner L
   0xff00f00000000000, 0x00ff000f00000000, 0x00000000f000ff00, 0x00000000000f00ff,
   // corner plus one neighbour, along the row or down the column
